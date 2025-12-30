@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Burger King — Новинки</title>
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box;font-family:'Arial',sans-serif;}
+    body{background:#fff4e6;color:#3b1c0c;scroll-behavior:smooth;}
+    header{
+      background:#fff;
+      box-shadow:0 2px 5px rgba(0,0,0,0.1);
+      padding:15px 30px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      position:sticky;
+      top:0;
+      z-index:999;
+      transition:all 0.3s ease;
+    }
+    header.shrink{padding:8px 25px;box-shadow:0 2px 8px rgba(0,0,0,0.2);}
+    header .logo img{height:85px;width:130px;transition:0.3s;}
+    header.shrink .logo img{height:60px;width:90px;}
+    header .logo{display:flex;align-items:center;justify-content:center;}
+    header h2{font-size:45px;color:rgb(17,87,168);margin-left:20px;}
+    header .search input{
+      padding:8px 15px;border-radius:20px;border:1px solid #ccc;width:250px;
+    }
+    header .right{display:flex;align-items:center;gap:20px;}
+    header .right p{font-size:14px;color:#57321d;}
+    header .right button{
+      padding:7px 16px;border:none;border-radius:20px;
+      background:#f5c26b;cursor:pointer;font-weight:bold;
+    }
+    .top-menu{
+      display:flex;justify-content:center;background:#4d1f0b;
+      padding:10px 0;gap:25px;overflow-x:auto;transition:0.3s;
+    }
+    .top-menu div{text-align:center;color:#fff;font-size:14px;cursor:pointer;}
+    .top-menu div img{
+      width:209px;height:160px;object-fit:cover;border-radius:50%;
+      border:2px solid #fff;margin-bottom:5px;transition:0.3s;
+    }
+    .top-menu div:hover img{transform:scale(1.05);}
+    .content{display:flex;margin-top:20px;padding:0 30px 40px;gap:30px;}
+    .sidebar{
+      width:220px;background:#fff;border-radius:12px;padding:15px;
+      box-shadow:0 2px 8px rgba(0,0,0,0.1);
+    }
+    .sidebar ul{list-style:none;}
+    .sidebar li{
+      padding:10px;border-radius:8px;display:flex;align-items:center;
+      gap:10px;cursor:pointer;transition:background 0.2s;
+    }
+    .sidebar li:hover{background:#ffe3b8;}
+    .sidebar li img{width:52px;height:52px;}
+    .main{flex:1;}
+    .main h1{font-size:32px;margin-bottom:20px;color:#4a220d;}
+    .products{
+      display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:20px;
+    }
+    .card{
+      background:#fff;border-radius:15px;padding:15px;
+      box-shadow:0 3px 10px rgba(0,0,0,0.1);text-align:center;
+      transition:transform 0.2s;position:relative;
+    }
+    .card:hover{transform:translateY(-5px);}
+    .card img{width:100%;height:228px;object-fit:cover;border-radius:10px;margin-bottom:10px;}
+    .card h3{font-size:16px;margin-bottom:5px;}
+    .card p{font-size:14px;color:#633a25;margin-bottom:8px;}
+    .card button{
+      padding:8px 16px;border:none;border-radius:20px;
+      background:#f7931a;color:#fff;font-weight:bold;cursor:pointer;
+      transition:background 0.2s;
+    }
+    .card button:hover{background:#ffae42;}
+    .stars{
+      display:flex;justify-content:center;gap:5px;margin-bottom:8px;cursor:pointer;
+    }
+    .stars span{font-size:18px;color:#ccc;transition:0.2s;}
+    .stars span.active{color:#f7b500;}
+    footer{text-align:center;padding:15px;background:#4d1f0b;color:#fff;font-size:14px;}
+    @media(max-width:768px){
+      header{flex-direction:column;gap:10px;}
+      .content{flex-direction:column;}
+      .sidebar{width:100%;}
+    }
+     body.dark{background:#1a1a1a;color:#f5f5f5;}
+    body.dark header{background:#2a2a2a;color:#fff;}
+    body.dark .sidebar{background:#2a2a2a;}
+    body.dark .card{background:#2c2c2c;color:#fff;}
+    body.dark .top-menu{background:#222;}
+    body.dark footer{background:#111;}
+  </style>
+</head>
+<body>
+
+  <header id="header">
+    <div class="logo"><img src="logo.jpg" alt="Burger King"><h2>Burger King</h2></div>
+    <div class="search"><input type="text" placeholder="Поиск по меню"></div>
+    <div class="right">
+      <p>В ресторане: Краснодар, ул Дзержинского 100</p>
+      <button id="langBtn">🌍 RU</button>
+      <button id="modeBtn">☀️</button>
+      <button>Войти</button>
+    </div>
+  </header>
+
+  <div class="top-menu" id="menu">
+    <div><img src="1.jpg" alt=""><p>Новинки!</p></div>
+    <div><img src="2.jpg" alt=""><p>Новые вкусы</p></div>
+    <div><img src="3.jpg" alt=""><p>Ярче вкус!</p></div>
+    <div><img src="4.jpg" alt=""><p>Яндекс Плюс</p></div>
+    <div><img src="5.jpg" alt=""><p>СберСпасибо</p></div>
+    <div><img src="6.jpg" alt=""><p>A4 Бокс</p></div>
+    <div><img src="7.jpg" alt=""><p>Работа</p></div>
+  </div>
+
+  <div class="content">
+    <aside class="sidebar">
+      <ul>
+        <li><img src="8.jpg" alt="">Новинки</li>
+        <li><img src="9.jpg" alt="">Кинг Комбо</li>
+        <li><img src="10.jpg" alt="">Бургеры</li>
+        <li><img src="11.jpg" alt="">Креветки</li>
+        <li><img src="12.jpg" alt="">Роллы</li>
+        <li><img src="13.jpg" alt="">Соусы</li>
+        <li><img src="14.jpg" alt="">Картофель</li>
+      </ul>
+    </aside>
+
+    <main class="main">
+      <h1>Новинки</h1>
+      <div class="products">
+        <div class="card">
+          <img src="15.jpg" alt="">
+          <h3>Наггетсы Пармезан и Чеснок</h3>
+          <div class="stars"></div>
+          <p>от 129.99 ₽</p>
+          <button>Заказать</button>
+        </div>
+        <div class="card">
+          <img src="16.jpg" alt="">
+          <h3>Кинг Фри Пармезан и Чеснок</h3>
+          <div class="stars"></div>
+          <p>от 114.99 ₽</p>
+          <button>Заказать</button>
+        </div>
+        <div class="card">
+          <img src="17.jpg" alt="">
+          <h3>Ангус По-Итальянски</h3>
+          <div class="stars"></div>
+          <p>449.99 ₽</p>
+          <button>Заказать</button>
+        </div>
+        <div class="card">
+          <img src="18ЮОЗП.jpg" alt="">
+          <h3>КОРЕИСКИЙ ВАЙБ</h3>
+          <div class="stars"></div>
+          <p>449.99 ₽</p>
+          <button>Заказать</button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <footer>
+    © 2025 Burger King Russia. Все права защищены.
+  </footer>
+
+  <script>
+  // ========== Որոնում ==========
+  const input = document.querySelector('.search input');
+  const cards = document.querySelectorAll('.card');
+  input.addEventListener('input', e=>{
+    const value = e.target.value.toLowerCase();
+    cards.forEach(card=>{
+      card.style.display = card.innerText.toLowerCase().includes(value) ? '' : 'none';
+    });
+  });
+
+  // ========== Մենյու անիմացիա scroll-ի ժամանակ ==========
+  const header = document.getElementById('header');
+  window.addEventListener('scroll', ()=>{
+    header.classList.toggle('shrink', window.scrollY > 50);
+  });
+
+  // ========== Գնահատման աստղեր ==========
+  document.querySelectorAll('.stars').forEach(stars=>{
+    for(let i=1;i<=5;i++){
+      const s=document.createElement('span');
+      s.textContent='★';
+      s.onclick=()=>{
+        stars.querySelectorAll('span').forEach((sp,idx)=>{
+          sp.classList.toggle('active', idx<i);
+        });
+      };
+      stars.append(s);
+    }
+  });
+
+  // ========== Զամբյուղ ==========
+  const cart = [];
+  const cartPopup = document.createElement('div');
+  cartPopup.style.cssText=`
+    position:fixed;bottom:20px;right:90px;background:#fff;
+    border-radius:15px;box-shadow:0 4px 20px rgba(0,0,0,0.3);
+    padding:15px 20px;max-width:300px;max-height:400px;overflow:auto;
+    display:none;z-index:9999;
+  `;
+  document.body.append(cartPopup);
+
+  const cartBtn = document.createElement('button');
+  cartBtn.textContent='🛒';
+  cartBtn.style.cssText=`
+    position:fixed;bottom:25px;right:90px;
+    background:#f7931a;color:white;border:none;
+    border-radius:50%;width:50px;height:50px;
+    font-size:22px;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,0.3);
+  `;
+  document.body.append(cartBtn);
+
+  cartBtn.onclick=()=>{
+    if(cartPopup.style.display==='none'||cartPopup.style.display===''){
+      updateCart();
+      cartPopup.style.display='block';
+    }else cartPopup.style.display='none';
+  };
+
+  document.querySelectorAll('.card button').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      const name=btn.parentElement.querySelector('h3').textContent;
+      const price=btn.parentElement.querySelector('p').textContent;
+      cart.push({name,price});
+      updateCart();
+    });
+  });
+
+  function updateCart(){
+    if(cart.length===0){cartPopup.innerHTML='<p>Корзина пуста 🛍️</p>';return;}
+    cartPopup.innerHTML='<h3>Корзина</h3><ul style="list-style:none;padding:0;margin:10px 0;">'+
+      cart.map(i=>`<li style="margin-bottom:5px;">${i.name} — <b>${i.price}</b></li>`).join('')+
+      '</ul><button style="background:#f7931a;color:white;border:none;padding:8px 16px;border-radius:20px;cursor:pointer;">Оформить</button>';
+  }
+
+  // ========== Գովազդի countdown ==========
+  const autoAd = document.createElement('div');
+  autoAd.style.cssText=`
+    position:fixed;inset:0;background:rgba(0,0,0,0.6);
+    display:flex;align-items:center;justify-content:center;
+    visibility:hidden;opacity:0;transition:0.4s ease;z-index:2000;
+  `;
+  autoAd.innerHTML=`
+    <div style="
+      background:linear-gradient(135deg,#ffb300,#ff4b00);
+      color:white;border-radius:20px;padding:30px 40px;width:360px;
+      text-align:center;box-shadow:0 6px 25px rgba(0,0,0,0.4);
+      transform:scale(0.8);transition:0.3s;">
+      <img src='logo.jpg' style="width:100px;height:auto;margin-bottom:10px;">
+      <h2>🔥 Специальное предложение!</h2>
+      <p>Double Cheese King со скидкой 20%! 🍔</p>
+      <h3 id="timer" style="margin:10px 0;">00:30</h3>
+      <button id="buyNow" style="background:white;color:#e65100;border:none;padding:10px 20px;border-radius:20px;font-weight:bold;cursor:pointer;">Заказать сейчас</button><br><br>
+      <button id="closeAdAuto" style="background:rgba(255,255,255,0.3);color:white;border:none;padding:8px 16px;border-radius:15px;cursor:pointer;">Закрыть</button>
+    </div>`;
+  document.body.append(autoAd);
+
+  setTimeout(()=>{
+    autoAd.style.visibility='visible';
+    autoAd.style.opacity='1';
+    autoAd.querySelector('div').style.transform='scale(1)';
+    startTimer(30);
+  },3000);
+
+  function startTimer(sec){
+    const timer=document.getElementById('timer');
+    const int=setInterval(()=>{
+      sec--;
+      const m=Math.floor(sec/60).toString().padStart(2,'0');
+      const s=(sec%60).toString().padStart(2,'0');
+      timer.textContent=`${m}:${s}`;
+      if(sec<=0){clearInterval(int);timer.textContent='Время истекло!';}
+    },1000);
+  }
+
+  document.addEventListener('click', e=>{
+    if(e.target.id==='closeAdAuto'){
+      closeAd();
+    }
+    if(e.target.id==='buyNow'){
+      alert('Спасибо за интерес! 🎉');
+      closeAd();
+    }
+  });
+
+  function closeAd(){
+    const box=autoAd.querySelector('div');
+    autoAd.style.opacity='0';
+    box.style.transform='scale(0.8)';
+    setTimeout(()=>autoAd.style.visibility='hidden',300);
+  }
+    // ========= 🌍 ԼԵԶՎԻ ՓՈԽՈՒՄ =========
+// ========= 🌍 ԼԵԶՎԻ ՓՈԽՈՒՄ =========
+const langBtn = document.getElementById('langBtn');
+let lang = 'ru';
+
+// Բոլոր թարգմանությունները մեկ տեղում
+const textData = {
+  ru: {
+    sidebar: ['Новинки','Кинг Комбо','Бургеры','Креветки','Роллы','Соусы','Картофель'],
+    topMenu: ['Новинки!','Новые вкусы','Ярче вкус!','Яндекс Плюс','СберСпасибо','A4 Бокс','Работа'],
+    products: [
+      'Наггетсы Пармезан и Чеснок',
+      'Кинг Фри Пармезан и Чеснок',
+      'Ангус По-Итальянски',
+      'КОРЕИСКИЙ ВАЙБ'
+    ],
+    inRestaurant: 'В ресторане: Краснодар, ул Дзержинского 100',
+    order: 'Заказать',
+    priceFrom: 'от',
+    title: 'Новинки',
+    footer: '© 2025 Burger King Russia. Все права защищены.',
+    adTitle: '🔥 Специальное предложение!',
+    adDesc: 'Double Cheese King со скидкой 20%! 🍔',
+    buyNow: 'Заказать сейчас',
+    close: 'Закрыть',
+  },
+  en: {
+    sidebar: ['New','King Combo','Burgers','Shrimps','Rolls','Sauces','Fries'],
+    topMenu: ['New!','New Flavors','More Taste!','Yandex Plus','SberSpasibo','A4 Box','Jobs'],
+    products: [
+      'Parmesan & Garlic Nuggets',
+      'Parmesan & Garlic King Fries',
+      'Angus Italian Style',
+      'Korean Vibe'
+    ],
+    inRestaurant: 'In restaurant: Krasnodar, Dzerzhinsky St. 100',
+    order: 'Order',
+    priceFrom: 'from',
+    title: 'New Arrivals',
+    footer: '© 2025 Burger King Russia. All rights reserved.',
+    adTitle: '🔥 Special Offer!',
+    adDesc: 'Double Cheese King with 20% discount! 🍔',
+    buyNow: 'Order Now',
+    close: 'Close',
+  }
+};
+
+langBtn.onclick = ()=>{
+  lang = lang === 'ru' ? 'en' : 'ru';
+  langBtn.textContent = lang === 'ru' ? '🌍 RU' : '🌍 EN';
+  const t = textData[lang];
+
+  // Header & footer
+  document.querySelector('.right p').textContent = t.inRestaurant;
+  document.querySelector('footer').textContent = t.footer;
+
+  // Sidebar
+  document.querySelectorAll('.sidebar li').forEach((li,i)=>li.lastChild.textContent=t.sidebar[i]);
+
+  // Top menu
+  document.querySelectorAll('.top-menu div p').forEach((p,i)=>p.textContent=t.topMenu[i]);
+
+  // Main title
+  document.querySelector('.main h1').textContent = t.title;
+
+  // Product cards
+  document.querySelectorAll('.card').forEach((card,i)=>{
+    card.querySelector('h3').textContent = t.products[i];
+    const p = card.querySelector('p');
+    if(p.textContent.includes('от') || p.textContent.includes('from')){
+      p.textContent = p.textContent.replace(/от|from/, t.priceFrom);
+    }
+    card.querySelector('button').textContent = t.order;
+  });
+
+  // Popup ad
+  document.getElementById('adTitle').textContent = t.adTitle;
+  document.getElementById('adDesc').textContent = t.adDesc;
+  document.getElementById('buyNow').textContent = t.buyNow;
+  document.getElementById('closeAdAuto').textContent = t.close;
+
+  // Update cart
+  updateCart();
+};
+  // ========= 🌙 ՄՈՒԹ ՌԵԺԻՄ =========
+  const modeBtn = document.getElementById('modeBtn');
+  modeBtn.onclick = ()=>{
+    document.body.classList.toggle('dark');
+    modeBtn.textContent = document.body.classList.contains('dark') ? '🌙' : '☀️';
+  };
+  </script>
+</body>
+</html>
